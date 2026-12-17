@@ -596,61 +596,32 @@ MiniReto 9 - Cards y promociones:
 - El CSS propio se limita a la altura de las imágenes y a la legibilidad de los
   pies del carrusel en móvil; las reglas de tarjeta que siguen en uso se
   mantienen, sin dejar reglas de tarjetas obsoletas.
-<<<<<<< HEAD
 
-MiniReto 12 - Rueda Libre v2.0 con identidad propia
+MiniReto 13 - JavaScript, tarifas y cotizador
 
-Personalización:
-- En css/styles.css, cargado después de Bootstrap 5.3.3, se definieron los
-  tokens --bs-primary y --bs-primary-rgb, --bs-body-font-family, colores de
-  enlaces y radio de borde. Las utilidades text-primary y bg-primary usan
-  Verde Ruta; el texto de bg-primary se define blanco para mantener contraste.
-- Los botones primarios usan Verde Ruta y pasan a Naranja Pedal con texto azul
-  noche en hover/active. Se agregó .btn-naranja como variante complementaria.
-- Se añadieron .portada, .titulo-seccion, .beneficio-icono y .pie-marca, sin
-  alterar clases de Bootstrap. Los pies usan container > row > columnas.
-- Bootstrap Icons 1.11.3 se incorporó por CDN en inicio, tarifas y reservas:
-  navbar, contacto, beneficios y WhatsApp. Los iconos son decorativos
-  (aria-hidden="true"); toggler, carrusel, cierres y WhatsApp conservan nombres
-  accesibles mediante aria-label.
-- Se mantuvo Bootstrap CSS sin modificar, una hoja propia posterior al
-  framework, un solo bundle por página y no se añadieron reglas !important.
+Se creó js/main.js y se agregó una etiqueta script src="../js/main.js"
+defer en las páginas paginas/tarifas.html y paginas/reservas.html. En
+index.html se agregó script src="js/main.js" defer porque está en la raíz del
+sitio.
 
-Contraste comprobado (WCAG AA texto normal, razón mínima 4.5:1):
-Combinación                              | Razón
------------------------------------------|------
-Blanco sobre Verde Ruta                  | 5.31:1
-Verde Ruta sobre Crema                   | 4.93:1
-Verde Ruta sobre blanco                  | 5.31:1
-Azul Noche sobre Naranja Pedal           | 7.20:1
-Azul Noche sobre Crema                   | 14.83:1
-Azul Noche sobre blanco                  | 15.97:1
-Blanco sobre Azul Noche                  | 15.97:1
-Gris Asfalto sobre Crema                 | 5.57:1
-Gris Asfalto sobre blanco                | 6.00:1
-Rojo de invalid-feedback sobre Crema     | 6.03:1
+El archivo declara nueve tarifas reales con const: tres precios urbanos,
+tres de montaña y tres eléctricas para 1 hora, medio día y día completo.
+Para la cotización fija se definió cantidad = 2 y se multiplicó por la tarifa
+de bicicleta eléctrica de medio día, tarifaElectricaMedioDia = 70000.
+El resultado calculado fue 140000, mostrado en consola como $140.000 con un
+template literal.
 
-Pruebas finales:
-- En navegador, inicio, tarifas y reservas se comprobaron a 360, 768 y 1280
-  px. No hubo desbordamiento horizontal; CSS propio fue la última hoja y el
-  bundle apareció exactamente una vez por página.
-- Se verificaron los colores calculados de btn-primary, btn-naranja, enlaces
-  y bg-primary; Bootstrap Icons cargó y los iconos encontrados estaban
-  marcados aria-hidden.
-- En el ancho móvil, el menú colapsable abrió con Enter y sus enlaces quedaron
-  disponibles para la navegación por teclado.
-- Capturas comparativas de Inicio, tomadas a 1440 x 1000 px:
-  img/capturas/antes.png (beta) y img/capturas/despues.png (identidad nueva).
-- Se verificó el parseo de las tres páginas HTML. El archivo de Bootstrap no
-  se modificó.
+La consola carga el mensaje "Rueda Libre JS v0.1 cargado" y muestra una tabla
+con las nueve tarifas mediante console.table. No se utilizó var.
 
-Cierre de semana / estado de publicación:
-- Integrados en las tres páginas los componentes de MiniRetos 1 a 11 y la
-  personalización visual de MiniReto 12. La versión local queda preparada como
-  Rueda Libre v2.0 y las capturas quedan en img/capturas/.
-- No se creó un commit de lanzamiento ni se publicó GitHub Pages: este
-  directorio no contiene metadatos Git (.git) ni un remoto configurado. No se
-  inventó un historial por MiniReto ni una URL de publicación; hacen falta el
-  repositorio remoto y permisos de push para completar esa parte.
-=======
->>>>>>> 44da83fe42e7763c19660c5991fc9ab1a7e5bbc8
+Prueba realizada:
+- node --check js/main.js confirmó la sintaxis de JavaScript.
+- node js/main.js confirmó el mensaje, la cotización de $140.000 y las nueve
+  filas de tarifas.
+- Se sirvió la carpeta con python3 -m http.server y se comprobaron las rutas
+  /index.html, /paginas/tarifas.html, /paginas/reservas.html y /js/main.js.
+  Las cuatro respuestas fueron HTTP 200.
+- La página Inicio también se abrió con Live Server en un navegador y cargó el
+  script sin errores visibles en la consola.
+- Captura de la página probada:
+  img/capturas/rl-js-evidencia.png
